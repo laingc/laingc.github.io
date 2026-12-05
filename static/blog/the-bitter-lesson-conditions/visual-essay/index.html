@@ -22,6 +22,7 @@
 <link rel="icon" href="/brand/favicon-light.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 <link rel="apple-touch-icon" href="/brand/ic-icon-light-180.png" sizes="180x180">
 <link rel="stylesheet" href="/visual-essays/engine.css">
+<style>@media (min-aspect-ratio:1/1){.slide[data-type="blc-conditions"] .copy{left:calc(7vw + 40px)}}</style>
 <noscript><style>#ui{display:none}</style></noscript>
 </head>
 <body>
@@ -45,10 +46,12 @@
       <p class="eyebrow">01 / The hard truth</p>
       <div class="stack">
         <div data-b="0" data-until="1">
-          <h2 class="claim">The hard truth of AI.</h2>
-          <p class="body">Methods that exploit deep, hard-won human knowledge about a particular domain are outperformed by methods that cleverly exploit the increasing power of computation.</p>
+          <h2 class="claim">Methods that exploit deep, hard-won human knowledge about a particular domain…</h2>
         </div>
-        <div data-b="1">
+        <div data-b="1" data-until="2">
+          <h2 class="claim">…are outperformed by methods that cleverly exploit the increasing power of computation.</h2>
+        </div>
+        <div data-b="2">
           <blockquote class="q">“The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ultimately the most effective, and by a large margin.”</blockquote>
           <p class="cite">Richard Sutton, <i>The Bitter Lesson</i></p>
         </div>
@@ -56,13 +59,16 @@
     </div>
   </section>
 
-  <section class="slide scrim" data-scene="revolutions" aria-label="Three revolutions">
+  <section class="slide" data-scene="revolutions" aria-label="Three revolutions">
     <div class="layer">
-      <span class="tag cu a-b ptop" data-wref="b0" data-b="1"><span class="lg">Computer vision · 2012</span><span class="sh">2012</span></span>
-      <span class="tag cu a-t ptop" data-wref="b1" data-b="2"><span class="lg">Natural language · 2017</span><span class="sh">2017</span></span>
-      <span class="tag cu a-r tick ptop" data-wref="b2" data-b="3"><span class="lg">Speech recognition · 2020</span><span class="sh">2020</span></span>
+      <span class="tag cu a-b" data-q="0.2143,0.3" data-b="1" data-until="2">2012</span>
+      <span class="tag ink a-b" data-q="0.2143,0.3" data-b="2">2012</span>
+      <span class="tag cu a-b" data-q="0.5714,0.3" data-b="2" data-until="3">2017</span>
+      <span class="tag ink a-b" data-q="0.5714,0.3" data-b="3">2017</span>
+      <span class="tag cu a-b" data-q="0.7857,0.3" data-b="3" data-until="4">2020</span>
+      <span class="tag ink a-b" data-q="0.7857,0.3" data-b="4">2020</span>
     </div>
-    <div class="copy">
+    <div class="copy top">
       <p class="eyebrow">02 / Three revolutions</p>
       <div class="stack">
         <div data-b="0" data-until="4">
@@ -74,8 +80,8 @@
           </ol>
         </div>
         <div data-b="4">
-          <h2 class="claim">These revolutions are almost inevitable.</h2>
-          <p class="body">If we take the Bitter Lesson seriously, they are far from surprising. Yet it's not clear that this gives us any specific predictive power.</p>
+          <h2 class="claim">If we take the Bitter Lesson seriously, these revolutions are almost inevitable.</h2>
+          <p class="body">However, it's not clear to me that this observation gives us any specific predictive power.</p>
         </div>
       </div>
     </div>
@@ -85,9 +91,9 @@
     <div class="layer">
       <span class="tag bare a-ax-y" data-q="0,0.42">Performance</span>
       <span class="tag bare a-ax-x" data-q="1,0">Compute</span>
-      <span class="tag a-br" data-q="0.985,0.45">Hand-crafted</span>
-      <span class="tag ink a-br" data-q="0.77,0.70" data-b="4">A difference in kind</span>
-      <span class="tag cu a-br" data-q="0.985,0.935" data-b="4">Leverages computation</span>
+      <span class="tag a-tr" data-q="0.985,0.41">Hand-crafted</span>
+      <span class="tag ink a-tl" data-q="0.66,0.21" data-b="4">A difference in kind</span>
+      <span class="tag cu a-br" data-q="0.855,1" data-b="4">Leverages computation</span>
       <span class="tag ink a-b cond c1" data-q="0.18,0" data-b="1">1 · General</span>
       <span class="tag ink a-b cond c2" data-q="0.38,0" data-b="2">2 · Scalable</span>
       <span class="tag ink a-b cond c3" data-q="0.58,0" data-b="3">3 · Scales with compute</span>
@@ -121,8 +127,9 @@
 
   <section class="slide scrim" data-scene="emergence" aria-label="Emergence">
     <div class="layer">
-      <span class="tag ink a-r tick" data-wref="band:4" data-b="1"><span class="lg">GPT-2 · common tasks</span><span class="sh">GPT-2</span></span>
-      <span class="tag cu a-r tick" data-wref="band:11" data-b="1"><span class="lg">GPT-3 · new tasks from a few examples</span><span class="sh">GPT-3</span></span>
+      <span class="tag ink a-r tick ptop" data-wref="flock" data-b="0" data-until="1">GPT-2</span>
+      <span class="tag cu a-r tick ptop" data-wref="murmur" data-b="1" data-until="2">GPT-3</span>
+      <span class="tag cu a-r tick ptop" data-wref="murmur" data-b="2"><span class="lg">GPT-3 · new tasks from a few examples</span><span class="sh">GPT-3</span></span>
     </div>
     <div class="copy">
       <p class="eyebrow">04 / Emergence</p>
@@ -132,10 +139,14 @@
           <p class="body">Increasing the scale of the computation led the algorithm to display entirely new, emergent properties.</p>
         </div>
         <div data-b="1" data-until="2">
+          <blockquote class="q">“These benefits were not merely learning more facts &amp; text than GPT-2, but qualitatively distinct &amp; even more surprising in showing meta-learning…”</blockquote>
+          <p class="cite">Gwern</p>
+        </div>
+        <div data-b="2" data-until="3">
           <blockquote class="q">“…while GPT-2 learned how to do common natural language tasks like text summarization, GPT-3 instead learned how to follow directions and learn new tasks from a few examples.”</blockquote>
           <p class="cite">Gwern</p>
         </div>
-        <div data-b="2">
+        <div data-b="3">
           <h2 class="claim">The truly revolutionary aspect of the three conditions.</h2>
           <p class="body">It is not a distinct fourth condition: it remains to be seen whether emergent behaviour is strictly necessary for revolution, as opposed to simple improvement with scale.</p>
         </div>
@@ -144,6 +155,9 @@
   </section>
 
   <section class="slide scrim" data-scene="coda" aria-label="Powers of prediction">
+    <div class="layer">
+      <span class="tag ink a-r tick ptop" data-wref="mesh">Geometric deep learning</span>
+    </div>
     <div class="copy">
       <p class="eyebrow">05 / Powers of prediction</p>
       <h2 class="claim">A framework to think about a problem space.</h2>
@@ -154,18 +168,17 @@
   </section>
 </div>
 <script src="/visual-essays/engine.js"></script>
+<script src="scenes.js"></script>
 <script>
 VisualEssay.start({
   back: '../',
   scenes: [
     { id: 'cover', type: 'motif', name: 'Cover', beats: 2 },
-    { id: 'truth', type: 'spires', name: 'The hard truth', beats: 2, light: 1, seed: 3 },
-    { id: 'revolutions', type: 'beacons', name: 'Three revolutions', beats: 5 },
-    { id: 'conditions', type: 'curves', name: 'The conditions', beats: 5,
-      a: '0.05+0.38*(1.-exp(-5.*x))', b: '0.03+0.22*x+0.14*x*x+0.55*smoothstep(0.66,0.86,x)',
-      markers: [0.18, 0.38, 0.58], stops: [0, 0.2, 0.4, 0.6, 1], ring: 0.78 },
-    { id: 'emergence', type: 'strata', name: 'Emergence', beats: 3, bands: 12, seam: 11, push: 2 },
-    { id: 'coda', type: 'lighthouse', name: 'Powers of prediction', beats: 2 },
+    { id: 'truth', type: 'blc-lattice', name: 'The hard truth', beats: 3 },
+    { id: 'revolutions', type: 'blc-revolutions', name: 'Three revolutions', beats: 5 },
+    { id: 'conditions', type: 'blc-conditions', name: 'The conditions', beats: 5 },
+    { id: 'emergence', type: 'blc-murmur', name: 'Emergence', beats: 4 },
+    { id: 'coda', type: 'blc-mesh', name: 'Powers of prediction', beats: 2 },
   ],
 });
 </script>

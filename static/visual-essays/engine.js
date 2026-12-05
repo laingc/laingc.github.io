@@ -33,7 +33,7 @@ void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Pos
 const COMMON = `#version 300 es
 precision highp float;
 uniform vec2 uRes; uniform float uTime; uniform float uBeat; uniform vec4 uRect;
-uniform vec3 uRo; uniform vec3 uTa; uniform float uFocal;
+uniform vec3 uRo; uniform vec3 uTa; uniform float uFocal; uniform vec4 uK;
 out vec4 fragColor;
 #define sat(x) clamp(x,0.,1.)
 const vec3 CANVAS=vec3(.0086,.0080,.0075);
@@ -846,6 +846,9 @@ const Sound = (() => {
           hum.gain.setTargetAtTime(.09 * Math.pow(Math.max(0, dot(bd, norm(sub(c.ro, lamp)))), 6), now(), .12); if (now() > horn) { foghorn(now() + .05); horn = now() + 22 + R() * 8; } },
         beat(b, prev) { if (b === 1 && prev === 0) { tone(146.83, now(), { gain: .06, dur: 5 }); tone(220, now() + .12, { gain: .05, dur: 5 }); } else tone(196, now(), { gain: .05 }); } }; },
   };
+  /* the toolkit handed to an essay's own sound beds (VisualEssay.define, def.bed(kit, scene)) */
+  const KIT = { get ctx() { return ctx; }, get fx() { return fxBus; }, get noise() { return N; }, now: () => ctx.currentTime, R, keep,
+    src, osc, filt, amp, pan, chain, lfo, tone, crackle, knock, thump, swell, whoomph, foghorn, wind, drone, sea, water, fire, bt: btJS, lerp, sat, smooth };
   function burn() {
     const t = now(), D = 1.7;
     const ig = amp(0); chain(src('white', t + .4), filt('highpass', 2600), ig, fxBus); ig.gain.setValueAtTime(0, t); ig.gain.linearRampToValueAtTime(.1, t + .01); ig.gain.exponentialRampToValueAtTime(.0005, t + .25);
@@ -871,10 +874,10 @@ const Sound = (() => {
   function switchBed(S, delay) {
     const t = now();
     if (bed) { const old = bed; old.out.gain.cancelScheduledValues(t); old.out.gain.setTargetAtTime(0, t, .45); setTimeout(() => old.kill(), 3500); }
-    bed = null; const make = S && BEDS[S.type]; if (!make) return;
+    bed = null; const make = S && (S.bed ? () => S.bed(KIT, S) : BEDS[S.type]); if (!make) return;
     collect = []; const b = make(S); b.nodes = collect; collect = null;
     b.kill = () => { b.nodes.forEach(n => { try { n.stop(); } catch (e) { /* already stopped */ } }); try { b.out.disconnect(); } catch (e) { /* already gone */ } };
-    b.out.connect(bedBus); b.out.gain.setValueAtTime(0, t); b.out.gain.setTargetAtTime(TRIM[S.type] || 1, t + delay, .55);
+    b.out.connect(bedBus); b.out.gain.setValueAtTime(0, t); b.out.gain.setTargetAtTime(S.trim ?? TRIM[S.type] ?? 1, t + delay, .55);
     b.scene = S; bed = b;
   }
   function setOn(v) {
@@ -1080,7 +1083,7 @@ function start(config) {
   const QUALITY = [1.25, 1.0, .85, .72, .6, .5, .42];
   let qLevel = coarse ? 3 : (devicePixelRatio || 1) >= 2 ? 2 : 1, qCeil = 0;
   let post = null, targets = [], vao = null;
-  const UNI = ['uRes', 'uTime', 'uBeat', 'uRect', 'uRo', 'uTa', 'uFocal'];
+  const UNI = ['uRes', 'uTime', 'uBeat', 'uRect', 'uRo', 'uTa', 'uFocal', 'uK'];
   const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   function program(fs, name) { const p = gl.createProgram(), v = compile(gl.VERTEX_SHADER, VERT), f = compile(gl.FRAGMENT_SHADER, fs); gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p); return { p, v, f, name, u: null }; }
   function finish(P, names) {
@@ -1099,7 +1102,7 @@ function start(config) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, T.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T.tex, 0); T.w = w; T.h = h;
   }
   const postDpr = () => Math.min(devicePixelRatio || 1, 2);
-  function sizeFor(S) { const d = Math.min(postDpr(), coarse ? 1.5 : 2); return S.kind === '2d' ? [W * d, H * d] : [W * QUALITY[qLevel], H * QUALITY[qLevel]]; }
+  function sizeFor(S) { const d = Math.min(postDpr(), coarse ? 1.5 : 2); return S.kind === '2d' && !S.adaptive ? [W * d, H * d] : [W * QUALITY[qLevel], H * QUALITY[qLevel]]; }
   function resize() { W = innerWidth; H = innerHeight; if (gl) { canvas.width = Math.round(W * postDpr()); canvas.height = Math.round(H * postDpr()); } SCENES.forEach((s, i) => { if (s.kind === '2d') layoutDiagram(i); }); }
   addEventListener('resize', resize);
 
@@ -1107,6 +1110,7 @@ function start(config) {
     gl.uniform2f(P.u.uRes, w, h); gl.uniform1f(P.u.uTime, t); gl.uniform1f(P.u.uBeat, b);
     if (S.kind === '2d') { const r = rectNow(S); gl.uniform4f(P.u.uRect, r.x0 / W, 1 - r.y1 / H, r.x1 / W, 1 - r.y0 / H); }
     else { const c = camOf(S, t, b); gl.uniform3fv(P.u.uRo, c.ro); gl.uniform3fv(P.u.uTa, c.ta); gl.uniform1f(P.u.uFocal, c.f); }
+    if (P.u.uK) { const k = S.uni ? S.uni(t, b, reduced ? [0, 0] : mouse, W, H) : null; gl.uniform4f(P.u.uK, k?.[0] || 0, k?.[1] || 0, k?.[2] || 0, k?.[3] || 0); }
   }
   function drawScene(i, T, t, b) {
     const S = SCENES[i], P = S.prog; if (!P || !P.u) return;
@@ -1136,7 +1140,7 @@ function start(config) {
   }
   let ema = 1 / 60, judgeT = 0, goodT = 0;
   function adapt(dt) {
-    if (testMode || SCENES[cur].kind !== '3d') return;
+    if (testMode || (SCENES[cur].kind !== '3d' && !SCENES[cur].adaptive)) return;
     ema = lerp(ema, dt, .15); judgeT += dt;
     if (judgeT < .6) return;
     if (ema > 1 / 40 && qLevel < QUALITY.length - 1) { qLevel = Math.min(QUALITY.length - 1, qLevel + (ema > 1 / 22 ? 2 : 1)); qCeil = Math.max(qCeil, qLevel - 1); judgeT = 0; goodT = 0; return; }
@@ -1206,11 +1210,26 @@ function start(config) {
       syncBeats(); render(); return true;
     },
     quality: () => ({ level: qLevel, scale: QUALITY[qLevel] }),
+    /* milliseconds per frame for one scene at a fixed render scale (default the phone starting level) */
+    bench(id, b = 0, n = 20, level = 3) {
+      const was = qLevel; qLevel = level; this.seek(id, b, 7); const px = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now();
+      for (let k = 0; k < n; k++) { sceneT = 7 + k / 60; render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+      const ms = (performance.now() - t0) / n; qLevel = was; return Math.round(ms * 10) / 10; },
     audio: () => Sound.level(),
     lum() { if (!gl || !post) return null; render(); const w = 48, h = 27, px = new Uint8Array(w * h * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels((canvas.width - w) >> 1, (canvas.height - h) >> 1, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2]; return s / (w * h * 3); },
   };
   boot();
 }
 
-window.VisualEssay = { start, types: Object.keys(TYPES) };
+/* an essay's own scene types: VisualEssay.define(name, (scene, lib) => def) before start().
+   def is { kind: '2d' | '3d', src, cam?, rect?, wref?, uni?, adaptive?, grain, vig, bed?, trim? };
+   lib carries the shader libraries and helpers the built-in types use. */
+const LIB = { COMMON, DIAG, LAND_A, LAND_B, AIR, F, V2, V3, sat, lerp, ease, smooth, mixv, sub, dot, cross, norm, bt: btJS, stepsJS, stepsGLSL, stepsGLSL3,
+  rect: { motif: rectMotif, curves: rectCurves, islands: rectIslands }, portrait: () => innerHeight > innerWidth };
+function define(name, factory) {
+  if (TYPES[name]) throw new Error(`Visual essay: scene type "${name}" already exists`);
+  TYPES[name] = s => factory(s, LIB);
+}
+window.VisualEssay = { start, define, get types() { return Object.keys(TYPES); } };
 })();

@@ -40,14 +40,13 @@
     </div>
   </section>
 
-  <section class="slide" data-scene="costs" aria-label="LLM economics 101">
+  <section class="slide scrim" data-scene="meter" aria-label="LLM economics 101">
     <div class="layer">
-      <span class="tag bare a-ax-y" data-q="0,0.42">Cost</span>
-      <span class="tag bare a-ax-x" data-q="1,0">Usage</span>
-      <span class="tag a-br" data-q="0.985,0.53"><span class="lg">Software · marginal cost ≈ 0</span><span class="sh">Software</span></span>
-      <span class="tag cu a-br" data-q="0.985,0.985" data-b="3"><span class="lg">LLM · cost per token</span><span class="sh">LLM</span></span>
+      <span class="tag a-t ptop" data-wref="tokens" data-b="0" data-until="1">Copies</span>
+      <span class="tag cu a-t ptop" data-wref="tokens" data-b="1">Tokens</span>
+      <span class="tag ink a-t ptop" data-wref="meter" data-b="1"><span class="lg">Cost per token</span><span class="sh">Per token</span></span>
     </div>
-    <div class="copy top wide">
+    <div class="copy">
       <p class="eyebrow">01 / LLM economics 101</p>
       <div class="stack">
         <div data-b="0" data-until="1">
@@ -56,23 +55,31 @@
         </div>
         <div data-b="1" data-until="2">
           <h2 class="claim">LLMs run on hardware that is very expensive to buy and run.</h2>
-          <p class="body">Every invocation incurs a quantifiable per-unit cost: more precisely, a per-token cost.</p>
+          <p class="body">There is a quantifiable per-unit cost incurred by LLM invocations: more precisely, a per-token cost.</p>
         </div>
-        <div data-b="2">
+        <div data-b="2" data-until="3">
           <h2 class="claim">With LLMs, the fixed cost is high, and the marginal cost is also high.</h2>
-          <p class="lead" data-b="3">Companies need to attract large numbers of consumers, but also to limit their consumption or charge for it.</p>
+          <p class="body">This cost structure creates an incentive structure unfamiliar to the modern software world.</p>
+        </div>
+        <div data-b="3">
+          <h2 class="claim">Companies need to attract large numbers of consumers.</h2>
+          <p class="body">But they also need to either limit their consumption or charge for it.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="slide scrim" data-scene="modes" aria-label="Three ways in">
+  <section class="slide" data-scene="ways" aria-label="Three ways in">
     <div class="layer">
-      <span class="tag cu a-l tick" data-wref="b0" data-b="1">Conversational</span>
-      <span class="tag cu a-t ptop" data-wref="b1" data-b="2">Embedded</span>
-      <span class="tag cu a-r tick ptop" data-wref="b2" data-b="3">Agentic</span>
+      <span class="tag a-b" data-q="0.24,0.55" data-b="0" data-until="1">Conversational</span>
+      <span class="tag a-b" data-q="0.76,0.55" data-b="0" data-until="1">Embedded</span>
+      <span class="tag a-r" data-q="0.62,0.3" data-b="0" data-until="1">Agentic</span>
+      <span class="tag a-t" data-q="0.5,0.93" data-b="1" data-until="2">Copy and paste</span>
+      <span class="tag a-t" data-q="0.2,0.94" data-b="2" data-until="3"><span class="lg">Other applications</span><span class="sh">Others</span></span>
+      <span class="tag a-r" data-q="0.77,0.765" data-b="3">Tools</span>
+      <span class="tag cu a-t" data-q="0.25,0.225" data-b="4"><span class="lg">Marginal cost</span><span class="sh">Cost</span></span>
     </div>
-    <div class="copy">
+    <div class="copy top">
       <p class="eyebrow">02 / Three ways in</p>
       <div class="stack">
         <div data-b="0" data-until="1">
@@ -81,49 +88,48 @@
         </div>
         <div data-b="1" data-until="2">
           <h2 class="claim">Conversational</h2>
-          <p class="body">The familiar ChatGPT experience. The user pays a fixed monthly fee and the provider manages the cost. Getting it to do anything usually means copying and pasting between applications.</p>
+          <p class="body">The familiar ChatGPT experience. The user pays a fixed monthly fee and the provider manages the cost. Getting it to do anything usually means copying and pasting between the chat and the application where you want to do work.</p>
         </div>
         <div data-b="2" data-until="3">
           <h2 class="claim">Embedded</h2>
-          <p class="body">AI inside another application, such as Notion’s AI writer or Copilot in Word. The ergonomics are very good for that application and non-existent for all others. The economics rest on securing revenue for the primary product.</p>
+          <p class="body">AI inside another application, such as Notion’s AI writer or Copilot in Word. The ergonomics are very good for that application, and non-existent for all others. The economics rest on securing revenue for the primary product.</p>
         </div>
         <div data-b="3" data-until="4">
           <h2 class="claim">Agentic</h2>
-          <p class="body">Many LLM invocations strung together and granted significant agency to pursue end goals. The ergonomics are fantastic when the systems work as intended. Each invocation creates a marginal cost.</p>
+          <p class="body">Many LLM invocations strung together and granted significant agency to pursue end goals. The ergonomics are fantastic when the systems work as intended.</p>
         </div>
         <div data-b="4">
-          <h2 class="claim">Closest to the classical conception of an AI assistant.</h2>
-          <p class="body">Trial and error can make the cost of an outcome unexpectedly large.</p>
+          <h2 class="claim">Each invocation creates a marginal cost.</h2>
+          <p class="body">If getting the desired result takes trial and error, the cost of achieving an outcome can become unexpectedly large.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="slide" data-scene="routers" aria-label="Having your cake">
+  <section class="slide scrim" data-scene="junction" aria-label="Having your cake">
     <div class="layer">
-      <span class="tag ink a-r" data-q="0.22,0.30">Client app</span>
-      <span class="tag ink a-r" data-q="0.50,0.46">Router</span>
-      <span class="tag ink a-r" data-q="0.75,0.18"><span class="lg">Self-hosted LLM</span><span class="sh">Self-hosted</span></span>
-      <span class="tag ink a-r" data-q="0.84,0.72"><span class="lg">Third-party service</span><span class="sh">Third-party</span></span>
+      <span class="tag ink a-t ptop" data-wref="shed"><span class="lg">Self-hosted LLM</span><span class="sh">Self-hosted</span></span>
+      <span class="tag ink a-t ptop" data-wref="terminal" data-b="2"><span class="lg">Third-party service</span><span class="sh">Third-party</span></span>
+      <span class="tag cu a-t ptop" data-wref="points" data-b="2">Router</span>
     </div>
-    <div class="copy top">
+    <div class="copy">
       <p class="eyebrow">03 / Having your cake</p>
       <div class="stack">
         <div data-b="0" data-until="1">
           <h2 class="claim">Host your own LLM.</h2>
-          <p class="body">Thanks to open-source efforts, world-class LLMs are freely available for commercial use. The per-use cost can be quite low, but the business needs confidence that usage will be high for a sustained period.</p>
+          <p class="body">Thanks to open-source efforts, world-class LLMs are freely available for commercial use. The per-use cost of the system can be quite low.</p>
         </div>
         <div data-b="1" data-until="2">
-          <h2 class="claim">Few enterprise technologies have changed as fast as LLMs.</h2>
-          <p class="body">Rapid growth and rapid change make a standard Total Cost of Ownership calculation extremely difficult.</p>
+          <h2 class="claim">The business needs confidence that usage will be high for a sustained period.</h2>
+          <p class="body">Few enterprise technologies have seen as much rapid growth and rapid change as LLMs, making a standard TCO calculation extremely difficult.</p>
         </div>
         <div data-b="2" data-until="3">
           <h2 class="claim">Enter LLM routers.</h2>
-          <p class="body">A router sits between a client application and an LLM, and sends each request to the appropriate model: by type, size, latency, or cost.</p>
+          <p class="body">A router sits between a client application and an LLM, and routes each request to the appropriate LLM: by type, size, performance, latency or cost.</p>
         </div>
         <div data-b="3" data-until="4">
           <h2 class="claim">Have your cake and eat it too.</h2>
-          <p class="body">Requests that need top performance go to the third-party service. Less performance-critical requests go to the self-hosted LLM.</p>
+          <p class="body">Requests that require top performance go to the third-party service. Less performance-critical requests go to the self-hosted LLM.</p>
         </div>
         <div data-b="4">
           <h2 class="claim">Agentic requests can start on the self-hosted LLM.</h2>
@@ -136,10 +142,13 @@
   <section class="slide scrim" data-scene="caveat" aria-label="Caveat Promptor">
     <div class="copy">
       <p class="eyebrow">04 / Caveat Promptor</p>
-      <h2 class="claim">Where technology creates a problem, the solution is usually more technology.</h2>
       <div class="stack">
-        <p class="body" data-b="0" data-until="1">The expensive nature of first-class LLMs makes enterprise adoption at scale, particularly of agentic AI, a somewhat risky business.</p>
+        <div data-b="0" data-until="1">
+          <h2 class="claim">First-class LLMs are expensive.</h2>
+          <p class="body">That makes enterprise adoption at scale, particularly of agentic AI, a somewhat risky business.</p>
+        </div>
         <div data-b="1">
+          <h2 class="claim">Where technology creates a problem, the solution is usually more technology.</h2>
           <p class="lead">Companies that lean into these trends will reap the greatest benefits.</p>
           <a class="read" data-b="1" href="../">Read the essay →</a>
         </div>
@@ -148,20 +157,16 @@
   </section>
 </div>
 <script src="/visual-essays/engine.js"></script>
+<script src="scenes.js"></script>
 <script>
 VisualEssay.start({
   back: '../',
   scenes: [
     { id: 'cover', type: 'motif', name: 'Cover', beats: 2 },
-    { id: 'costs', type: 'curves', name: 'LLM economics 101', beats: 4,
-      a: '0.5*(1.-exp(-9.*x))',
-      b: '0.04+0.9*(floor(x*7.)+smoothstep(.3,.7,fract(x*7.)))/7.',
-      stops: [0, 0.3, 0.65, 1] },
-    { id: 'modes', type: 'beacons', name: 'Three ways in', beats: 5 },
-    { id: 'routers', type: 'islands', name: 'Having your cake', beats: 5,
-      nodes: [[0.22, 0.30, 0.10, 0.75], [0.50, 0.46, 0.09, 0.7], [0.75, 0.18, 0.12, 0.85], [0.84, 0.72, 0.15, 1.05]],
-      edges: [[0, 1], [1, 2], [1, 3]], routeBeat: 2 },
-    { id: 'caveat', type: 'lighthouse', name: 'Caveat Promptor', beats: 2 },
+    { id: 'meter', type: 'ee-meter', name: 'LLM economics 101', beats: 4 },
+    { id: 'ways', type: 'ee-ways', name: 'Three ways in', beats: 5 },
+    { id: 'junction', type: 'ee-junction', name: 'Having your cake', beats: 5 },
+    { id: 'caveat', type: 'ee-balance', name: 'Caveat Promptor', beats: 2 },
   ],
 });
 </script>

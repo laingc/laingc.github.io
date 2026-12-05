@@ -9,6 +9,7 @@ A visual essay presents one essay as a short sequence of full-screen scenes. Eve
 | `static/visual-essays/engine.js` | The shared engine: scene types, sound, navigation, the bottom bar. |
 | `static/visual-essays/engine.css` | Shared styles and the site's fonts. |
 | `static/blog/<slug>/visual-essay/index.html` | One essay's slides and scene list. |
+| `static/blog/<slug>/visual-essay/scenes.js` | That essay's own scene types and sound beds. |
 | `static/blog/<slug>/visual-essay/preview.jpg` | A 1200 × 630 still for link previews. |
 
 The reference page is `static/blog/the-bitter-lesson-comes-for-the-factory/visual-essay/index.html`. Copy its `<head>` and structure. Hugo copies `static/` unchanged, so these files are the source and there is no build step.
@@ -33,6 +34,7 @@ Leave the link without a full stop. The theme's link hook adds a space before pu
   …
 </div>
 <script src="/visual-essays/engine.js"></script>
+<script src="scenes.js"></script>
 <script>
 VisualEssay.start({
   back: '../',
@@ -58,7 +60,39 @@ Each scene needs a `<section class="slide" data-scene="<id>">` with the same `id
 - The cover uses `.cover-block` (see the reference) with `data-q="0.37,0.66" data-qw="0.6"`.
 - The last scene should offer `<a class="read" data-b="…" href="../">Read the essay →</a>`.
 
-## Scene types
+## Each essay's own scenes
+
+Every essay should show its own story: its objects, metaphors and examples. Apart from the cover's `motif` and the essay's `diagram`, each essay defines its scene types in its `scenes.js`, and no two essays share an artefact. The built-in landscape types below were made for "The Bitter Lesson Comes for the Factory" and belong to that essay.
+
+```js
+(() => {
+'use strict';
+VisualEssay.define('memo-desk', (scene, lib) => ({
+  kind: '3d',            // or '2d'
+  src: lib.COMMON + lib.LAND_A + `…fragment shader…`,
+  cam: (t, b, m) => ({ ro: [0, 1, -4], ta: [0, lib.portrait() ? -.6 : .4, 0], f: 1.8 }),
+  wref: key => key === 'lamp' ? [0, 1.2, 0] : null,
+  grain: .05, vig: .4,
+  bed: (kit, S) => { const out = kit.amp(0); kit.drone(out, [55], [1], { level: .04 }); return { out, update(t, b, bi) {}, beat(b, prev) {} }; },
+}));
+})();
+```
+
+| Field | Meaning |
+| --- | --- |
+| `kind` | `'2d'` or `'3d'`. |
+| `src` | The fragment shader. Start with `lib.COMMON` (uniforms, palette, noise, tonemap). Raymarched landscapes can add `lib.LAND_A`, `lib.AIR({…})` and `lib.LAND_B` as the built-in types do. 2D drawings can add `lib.DIAG` for plot-space strokes. |
+| `cam(t, b, m)` | 3D: the camera `{ ro, ta, f }` for scene time `t`, eased beat `b` and pointer parallax `m`. On portrait screens (`lib.portrait()`), frame the subject in the upper half, clear of the copy. |
+| `rect(W, H)` | 2D: the plot rectangle in CSS pixels, needed for `data-q` labels. `lib.rect` holds the built-in ones. |
+| `wref(key)` | 3D: the world position for a `data-wref` label. |
+| `uni(t, b, m, W, H)` | Up to four numbers for the shader's `uniform vec4 uK`. |
+| `adaptive` | Render a heavy 2D scene at the adaptive render scale. |
+| `grain`, `vig` | Post-process grain and vignette. |
+| `bed(kit, S)`, `trim` | The scene's sound bed and its level. `kit` holds the engine's synthesis toolkit (noise sources, filters, `tone`, `knock`, `thump`, `wind`, `sea`, `water`, `fire` and so on). The bed returns `{ out, update(t, b, beatIndex), beat(b, prev) }`. |
+
+In the shader, `bt(n)` eases from 0 to 1 as the beat goes from `n − 1` to `n`, and `lib.stepsGLSL([…])` builds a value that changes per beat.
+
+## Built-in scene types
 
 | Type | Kind | Options | Label anchors |
 | --- | --- | --- | --- |
@@ -87,3 +121,5 @@ Every type has its own sound bed, and scene changes play the burn transition. So
 ## Checking
 
 Build with `make build`, serve with `node scripts/serve.mjs`, and open `http://127.0.0.1:4173/blog/<slug>/visual-essay/`. Add `?stats` to show the frame rate, render scale and motion mode. `window.__deck.seek(id, beat, seconds)` renders a given moment, so a headless browser can capture every beat. Check every beat at desktop and phone sizes, then run `make check`.
+
+`window.__deck.bench(id, beat)` returns the milliseconds per frame for one scene at the phone starting render scale. Keep 3D scenes within the cost of the factory essay's heaviest scenes, and 2D scenes well below it, so they hold their frame rate on phones.
