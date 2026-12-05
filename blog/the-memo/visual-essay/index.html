@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Memo (visual essay) · Christopher Laing</title>
+<meta name="description" content="The Memo as a visual essay in seven scenes, drawn and scored live in your browser.">
+<link rel="canonical" href="https://laing.nz/blog/the-memo/visual-essay/">
+<meta name="theme-color" content="#171615">
+<meta property="og:site_name" content="Christopher Laing">
+<meta property="og:title" content="The Memo (visual essay) · Christopher Laing">
+<meta property="og:description" content="The Memo as a visual essay in seven scenes, drawn and scored live in your browser.">
+<meta property="og:url" content="https://laing.nz/blog/the-memo/visual-essay/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://laing.nz/blog/the-memo/visual-essay/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Memo (visual essay) · Christopher Laing">
+<meta name="twitter:description" content="The Memo as a visual essay in seven scenes, drawn and scored live in your browser.">
+<meta name="twitter:image" content="https://laing.nz/blog/the-memo/visual-essay/preview.jpg">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon-light.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="apple-touch-icon" href="/brand/ic-icon-light-180.png" sizes="180x180">
+<link rel="stylesheet" href="/visual-essays/engine.css">
+<noscript><style>#ui{display:none}</style></noscript>
+</head>
+<body>
+<noscript><p class="noscript">This visual essay draws every scene with JavaScript and WebGL. <a href="../">Read the essay instead</a>.</p></noscript>
+<div id="ui">
+  <section class="slide" data-scene="cover" aria-label="Cover">
+    <div class="layer">
+      <span class="tag bare a-ax-y" data-q="0,1">Accuracy</span>
+      <span class="tag bare a-ax-x" data-q="1,0">Complexity</span>
+      <div class="cover-block a-tl" data-q="0.37,0.66" data-qw="0.6">
+        <p class="eyebrow">laing.nz · 20 June 2021</p>
+        <h1 class="title">The memo</h1>
+        <p class="lead" data-b="1">In 2002, Amazon's Jeff Bezos issued a memo that has entered tech industry canon.</p>
+        <p class="byline" data-b="1">Christopher Laing</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="canon" aria-label="Canon">
+    <div class="diagram-stage"></div>
+    <div class="copy top">
+      <p class="eyebrow">01 / Canon</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Admired by technologists, ignored by executives.</h2>
+          <p class="body">The memo, known as the “API Mandate”, is generally perceived as a statement about technology at Amazon.</p>
+        </div>
+        <div data-b="1">
+          <h2 class="claim">It completely transformed Amazon as a business.</h2>
+          <p class="body">It laid the foundation for Amazon's success, and unlike many things that global technology titans do, almost any business can replicate it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="mandate" aria-label="The mandate">
+    <div class="copy">
+      <p class="eyebrow">02 / The mandate</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <blockquote class="q">“All teams will henceforth expose their data and functionality through service interfaces.”</blockquote>
+          <p class="cite">The API Mandate, as it is reported to have read</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <ol class="steps">
+            <li class="cu"><b>2</b>Teams must communicate with each other through these interfaces.</li>
+            <li><b>3</b>There will be no other form of interprocess communication allowed: no direct linking, no direct reads of another team’s data store, no shared-memory model, no back-doors whatsoever.</li>
+            <li><b>4</b>It doesn’t matter what technology they use.</li>
+          </ol>
+        </div>
+        <div data-b="2">
+          <ol class="steps">
+            <li><b>5</b>All service interfaces, without exception, must be designed from the ground up to be externalizable.</li>
+            <li><b>6</b>Anyone who doesn’t do this will be fired.</li>
+            <li><b>7</b>Thank you; have a nice day!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="interfaces" aria-label="Business programming interfaces">
+    <div class="layer">
+      <span class="tag ink a-t" data-q="0.55,0.70">Categories</span>
+      <span class="tag ink a-t" data-q="0.83,0.76">Listings</span>
+      <span class="tag ink a-l" data-q="0.36,0.22">Stock</span>
+      <span class="tag ink a-b" data-q="0.74,0.30">Warehouses</span>
+      <span class="tag cu a-b" data-q="0.55,0.26" data-b="2" data-until="3">API</span>
+      <span class="tag cu a-b" data-q="0.55,0.26" data-b="3">BPI</span>
+    </div>
+    <div class="copy top">
+      <p class="eyebrow">03 / Business programming interfaces</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Suppose you are hired to sell home improvement products in Australia.</h2>
+          <p class="body">You need new product categories, listings on the website, stock, and warehouses to store it. There may be several hundred of these atomic functions.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">In most organisations, each one takes meetings.</h2>
+          <p class="body">Myriad stakeholders, alignment between teams, and getting others to prioritise your work in their schedules. Delays of months or years, if anything happens at all.</p>
+        </div>
+        <div data-b="2" data-until="3">
+          <h2 class="claim">You want a new listing? Call the API.</h2>
+          <p class="body">There's your listing. No interminable meetings, misalignments, delays, or self-inflicted organisational chaos.</p>
+        </div>
+        <div data-b="3">
+          <h2 class="claim">These APIs are not so much APIs as BPIs.</h2>
+          <p class="body">Business Programming Interfaces, and the secret to Amazon's ability to rapidly enter any market. To paraphrase Benedict Evans, the mandate has turned Amazon into “a machine for making more Amazon”.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="culture" aria-label="Systems eat culture">
+    <div class="layer">
+      <span class="tag ink a-r tick" data-wref="band:5" data-b="1" data-until="2">Systems</span>
+      <span class="tag ink a-r tick" data-wref="band:14" data-b="1" data-until="2">Incentives</span>
+      <span class="tag cu a-r tick" data-wref="band:29" data-b="2">Culture</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">04 / Systems eat culture</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Transformations fail when they fight self-interest.</h2>
+          <p class="body">They need many hundreds or thousands of people to pull in the same direction, often against their own self-interest, and devolve into a “war for hearts and minds”.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">The mandate is systematic, and it aligns incentives.</h2>
+          <p class="body">Openly available metrics incentivise every team to make its function as useful as possible to other teams, much as a competitive market rewards being useful to customers.</p>
+        </div>
+        <div data-b="2">
+          <h2 class="claim">Culture is an effect, not a cause.</h2>
+          <p class="body">There is no ongoing need to cajole or threaten, only a continual process of evolution and improvement along the vectors created by the system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="lessons" aria-label="Three lessons">
+    <div class="layer">
+      <span class="tag cu a-b ptop" data-wref="b0" data-b="1"><span class="lg">Any corporate</span><span class="sh">1</span></span>
+      <span class="tag cu a-t ptop" data-wref="b1" data-b="2"><span class="lg">Systems and incentives</span><span class="sh">2</span></span>
+      <span class="tag cu a-r tick ptop" data-wref="b2" data-b="3"><span class="lg">Technology</span><span class="sh">3</span></span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">05 / Three lessons</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">It reads as if an engineering leader wrote it.</h2>
+          <p class="body">No business goals, strategy, targets, or even products or customers. Yet it's probably the most important single memo in the history of business.</p>
+        </div>
+        <div data-b="1" data-until="4">
+          <h2 class="claim">Three lessons.</h2>
+          <ol class="steps">
+            <li data-b="1"><b>1</b>Any corporate of sufficient complexity could implement the API Mandate itself.</li>
+            <li data-b="2"><b>2</b>Organisational change is achieved through systems and incentives, rather than culture.</li>
+            <li data-b="3"><b>3</b>Realising the potential of technology means transforming the core operations of the business.</li>
+          </ol>
+        </div>
+        <div data-b="4">
+          <h2 class="claim">Strategy needs a big-picture understanding of technology.</h2>
+          <p class="body">If business strategy is not developed by people who have it, that strategy is almost certainly doomed to underperform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="coda" aria-label="Where are all the Amazons?">
+    <div class="copy">
+      <p class="eyebrow">06 / Where are all the Amazons?</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Very few executives understand or even like technology.</h2>
+          <p class="body">Not enough to exploit it for competitive advantage. Yet companies like Amazon have blazed clear trails for the rest of us to follow, and real transformation is within any organisation's grasp.</p>
+        </div>
+        <div data-b="1">
+          <h2 class="claim">All you need is a strongly-worded memo.</h2>
+          <a class="read" data-b="1" href="../">Read the essay →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/visual-essays/engine.js"></script>
+<script>
+VisualEssay.start({
+  back: '../',
+  scenes: [
+    { id: 'cover', type: 'motif', name: 'Cover', beats: 2 },
+    { id: 'canon', type: 'diagram', name: 'Canon', beats: 2, focus: 1 },
+    { id: 'mandate', type: 'spires', name: 'The mandate', beats: 3, light: 1, seed: 3 },
+    { id: 'interfaces', type: 'islands', name: 'Business programming interfaces', beats: 4,
+      nodes: [[0.55, 0.70, 0.12, 0.95], [0.83, 0.76, 0.13, 1.0], [0.36, 0.22, 0.11, 0.85], [0.74, 0.30, 0.12, 0.9]],
+      edges: [[0, 1], [1, 3], [3, 2], [2, 0]], routeBeat: 2 },
+    { id: 'culture', type: 'strata', name: 'Systems eat culture', beats: 3, bands: 30, seam: 29, push: 2 },
+    { id: 'lessons', type: 'beacons', name: 'Three lessons', beats: 5 },
+    { id: 'coda', type: 'lighthouse', name: 'Where are all the Amazons?', beats: 2 },
+  ],
+});
+</script>
+</body>
+</html>

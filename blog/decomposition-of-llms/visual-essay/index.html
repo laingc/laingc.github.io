@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Decomposition of Large Language Models (visual essay) · Christopher Laing</title>
+<meta name="description" content="The Decomposition of Large Language Models as a visual essay in five scenes, drawn and scored live in your browser.">
+<link rel="canonical" href="https://laing.nz/blog/decomposition-of-llms/visual-essay/">
+<meta name="theme-color" content="#171615">
+<meta property="og:site_name" content="Christopher Laing">
+<meta property="og:title" content="The Decomposition of Large Language Models (visual essay) · Christopher Laing">
+<meta property="og:description" content="The Decomposition of Large Language Models as a visual essay in five scenes, drawn and scored live in your browser.">
+<meta property="og:url" content="https://laing.nz/blog/decomposition-of-llms/visual-essay/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://laing.nz/blog/decomposition-of-llms/visual-essay/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Decomposition of Large Language Models (visual essay) · Christopher Laing">
+<meta name="twitter:description" content="The Decomposition of Large Language Models as a visual essay in five scenes, drawn and scored live in your browser.">
+<meta name="twitter:image" content="https://laing.nz/blog/decomposition-of-llms/visual-essay/preview.jpg">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon-light.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="apple-touch-icon" href="/brand/ic-icon-light-180.png" sizes="180x180">
+<link rel="stylesheet" href="/visual-essays/engine.css">
+<noscript><style>#ui{display:none}</style></noscript>
+</head>
+<body>
+<noscript><p class="noscript">This visual essay draws every scene with JavaScript and WebGL. <a href="../">Read the essay instead</a>.</p></noscript>
+<div id="ui">
+  <section class="slide" data-scene="cover" aria-label="Cover">
+    <div class="layer">
+      <span class="tag bare a-ax-y" data-q="0,1">Accuracy</span>
+      <span class="tag bare a-ax-x" data-q="1,0">Complexity</span>
+      <div class="cover-block a-tl" data-q="0.37,0.66" data-qw="0.6">
+        <p class="eyebrow">laing.nz · 30 May 2023</p>
+        <h1 class="title">The decomposition of large language models</h1>
+        <p class="lead" data-b="1">LLMs seem to be refreshingly simple to understand.</p>
+        <p class="byline" data-b="1">Christopher Laing</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="capabilities" aria-label="Discrete capabilities">
+    <div class="diagram-stage"></div>
+    <div class="copy top">
+      <p class="eyebrow">01 / Discrete capabilities</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Chatbots can lead us to misunderstand LLMs as a whole.</h2>
+          <p class="body">Applications like ChatGPT have captured the popular imagination. As compelling an experience as chatbots are, the tradeoffs that they make can mislead us.</p>
+        </div>
+        <div data-b="1">
+          <h2 class="claim">The functions of an LLM can be thought of as discrete capabilities.</h2>
+          <p class="lead">Composed differently, they lead to a much wider variety of user experiences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="layers" aria-label="Four functions">
+    <div class="layer">
+      <span class="tag ink a-r tick" data-wref="band:0" data-b="0">Input interpretation</span>
+      <span class="tag ink a-r tick" data-wref="band:1" data-b="1">Embedding search</span>
+      <span class="tag ink a-r tick" data-wref="band:2" data-b="2">Synthesis</span>
+      <span class="tag cu a-r tick" data-wref="band:3" data-b="3">Generation</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">02 / Four functions</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Input interpretation</h2>
+          <p class="body">The model takes the user's query and interprets it in a way that it can understand and respond to.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">Embedding and embedding search</h2>
+          <p class="body">The interpreted input becomes an embedding, which can be searched to find similar embeddings in the model's knowledge base.</p>
+        </div>
+        <div data-b="2" data-until="3">
+          <h2 class="claim">Synthesis</h2>
+          <p class="body">The model takes a set of documents and combines them into a coherent narrative.</p>
+        </div>
+        <div data-b="3" data-until="4">
+          <h2 class="claim">Generation</h2>
+          <p class="body">The model generates a natural-language response. This is the function that most users interact with and see the results of.</p>
+        </div>
+        <div data-b="4">
+          <h2 class="claim">ChatGPT composes these functions implicitly.</h2>
+          <p class="body">It generates a response in a zero-shot manner, drawing on all of the knowledge it gathered during training. The most notable drawback is the tendency to hallucinate: to generate information that is not accurate or grounded in reality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="recompose" aria-label="Different composition">
+    <div class="layer">
+      <span class="tag ink a-r" data-q="0.14,0.18">Interpretation</span>
+      <span class="tag ink a-r" data-q="0.54,0.48">Embedding search</span>
+      <span class="tag ink a-r" data-q="0.66,0.84">Searchable index</span>
+      <span class="tag ink a-r" data-q="0.84,0.28">Synthesis</span>
+    </div>
+    <div class="copy top">
+      <p class="eyebrow">03 / Different composition</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Hallucination is not necessarily an inherent feature of LLMs.</h2>
+          <p class="body">By composing the functions of an LLM differently, we can achieve a different tradeoff of functionality and, consequently, a different user experience.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">One recomposition among multitudes.</h2>
+          <ol class="steps">
+            <li><b>1</b>Use the embedding function to create a searchable index.</li>
+            <li><b>2</b>Use interpretation to turn imprecise queries into precise lookups.</li>
+            <li class="cu"><b>3</b>Synthesise the results into a coherent narrative, based on verifiable sources.</li>
+          </ol>
+        </div>
+        <div data-b="2" data-until="3">
+          <h2 class="claim">Responses grounded in verified information.</h2>
+          <p class="body">This can help mitigate hallucination, leading to a more accurate and reliable user experience.</p>
+        </div>
+        <div data-b="3">
+          <h2 class="claim">LLMs are better viewed as mathematical constructs.</h2>
+          <p class="body">Computer programs can manipulate them. Combined in the manner of “traditional” programming, their functions can pave the way for more nuanced and precise user experiences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="coda" aria-label="Beyond chatbots">
+    <div class="copy">
+      <p class="eyebrow">04 / Beyond chatbots</p>
+      <h2 class="claim">The potential of LLMs lies beyond chatbots.</h2>
+      <p class="body">Their discrete functions can be leveraged in numerous ways, each offering unique possibilities for innovation and advancement.</p>
+      <p class="lead" data-b="1">Chatbots are both limiting and misleading as paradigms of what LLMs can be used to achieve.</p>
+      <a class="read" data-b="1" href="../">Read the essay →</a>
+    </div>
+  </section>
+</div>
+<script src="/visual-essays/engine.js"></script>
+<script>
+VisualEssay.start({
+  back: '../',
+  scenes: [
+    { id: 'cover', type: 'motif', name: 'Cover', beats: 2 },
+    { id: 'capabilities', type: 'diagram', name: 'Discrete capabilities', beats: 2, focus: 1 },
+    { id: 'layers', type: 'strata', name: 'Four functions', beats: 5, bands: 4, seam: 3, push: 4 },
+    { id: 'recompose', type: 'islands', name: 'Different composition', beats: 4,
+      nodes: [[0.14, 0.18, 0.12, 0.9], [0.54, 0.48, 0.13, 1.0], [0.66, 0.84, 0.10, 0.8], [0.84, 0.28, 0.14, 1.05]],
+      edges: [[0, 1], [2, 1], [1, 3]], routeBeat: 1 },
+    { id: 'coda', type: 'lighthouse', name: 'Beyond chatbots', beats: 2 },
+  ],
+});
+</script>
+</body>
+</html>
