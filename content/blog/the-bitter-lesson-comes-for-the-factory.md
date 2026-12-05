@@ -19,6 +19,10 @@ What has changed is not the lesson but the speed at which it is taught. Frontier
 
 <!--more-->
 
+{{< callout title="Also a presentation" >}}
+Eight scenes, drawn and scored live in your browser, with sound. [Watch this essay as a presentation](/blog/the-bitter-lesson-comes-for-the-factory/presentation/)
+{{< /callout >}}
+
 ## The Lesson
 
 In 2019, Richard Sutton published [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html), a short essay with an uncomfortable thesis:
