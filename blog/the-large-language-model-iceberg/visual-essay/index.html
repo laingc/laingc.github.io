@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Large Language Model Iceberg (visual essay) · Christopher Laing</title>
+<meta name="description" content="The Large Language Model Iceberg as a visual essay in five scenes, drawn and scored live in your browser.">
+<link rel="canonical" href="https://laing.nz/blog/the-large-language-model-iceberg/visual-essay/">
+<meta name="theme-color" content="#171615">
+<meta property="og:site_name" content="Christopher Laing">
+<meta property="og:title" content="The Large Language Model Iceberg (visual essay) · Christopher Laing">
+<meta property="og:description" content="The Large Language Model Iceberg as a visual essay in five scenes, drawn and scored live in your browser.">
+<meta property="og:url" content="https://laing.nz/blog/the-large-language-model-iceberg/visual-essay/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://laing.nz/blog/the-large-language-model-iceberg/visual-essay/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Large Language Model Iceberg (visual essay) · Christopher Laing">
+<meta name="twitter:description" content="The Large Language Model Iceberg as a visual essay in five scenes, drawn and scored live in your browser.">
+<meta name="twitter:image" content="https://laing.nz/blog/the-large-language-model-iceberg/visual-essay/preview.jpg">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon-light.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="apple-touch-icon" href="/brand/ic-icon-light-180.png" sizes="180x180">
+<link rel="stylesheet" href="/visual-essays/engine.css?v=0a76c09378">
+<noscript><style>#ui{display:none}</style></noscript>
+<style>
+/* on phones, shorter beats sit under the eyebrow rather than leaving a gap above the claim */
+@media (max-aspect-ratio:1/1){ .slide:is([data-scene="berg"],[data-scene="titanic"],[data-scene="compass"]) .copy .stack>*{align-self:start} }
+</style>
+</head>
+<body>
+<noscript><p class="noscript">This visual essay draws every scene with JavaScript and WebGL. <a href="../">Read the essay instead</a>.</p></noscript>
+<div id="ui">
+  <section class="slide" data-scene="cover" aria-label="Cover">
+    <div class="layer">
+      <span class="tag bare a-ax-y" data-q="0,1">Accuracy</span>
+      <span class="tag bare a-ax-x" data-q="1,0">Complexity</span>
+      <div class="cover-block a-tl" data-q="0.37,0.66" data-qw="0.6">
+        <p class="eyebrow">laing.nz · 1 April 2023</p>
+        <h1 class="title">The large language model iceberg</h1>
+        <p class="lead" data-b="1">LLMs are the true powers in these waters.</p>
+        <p class="byline" data-b="1">Christopher Laing</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="berg" aria-label="The tip of the iceberg">
+    <div class="layer">
+      <span class="tag ink a-r tick" data-wref="tip" data-b="0" data-until="2">Chatbots</span>
+      <span class="tag a-r tick" data-wref="cap0" data-b="2">Generation</span>
+      <span class="tag a-r tick" data-wref="cap1" data-b="3"><span class="lg">Summarisation · translation</span><span class="sh">Summarisation</span></span>
+      <span class="tag cu a-r tick" data-wref="cap2" data-b="4"><span class="lg">Context-aware translation</span><span class="sh">Translation layer</span></span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">01 / The tip of the iceberg</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Chatbots are just the tip of the iceberg.</h2>
+          <p class="body">Chatbots like ChatGPT are incredibly useful tools that have revolutionised our digital interactions. But they represent only a fraction of what LLMs are truly capable of achieving.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">The true potential lies beneath the surface.</h2>
+          <p class="body">These models can go far beyond basic conversational interactions.</p>
+        </div>
+        <div data-b="2">
+          <h2 class="claim">Far beyond conversation.</h2>
+          <ol class="steps">
+            <li data-b="2"><b>1</b>Content generation.</li>
+            <li data-b="3"><b>2</b>Summarisation and translation.</li>
+            <li class="cu" data-b="4"><b>3</b>A context-aware translation layer.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="layer" aria-label="The translation layer">
+    <div class="layer">
+      <span class="tag ink a-bl" data-q="0,1">Human expression</span>
+      <span class="tag cu a-r" data-q="1,0.53">LLM</span>
+      <span class="tag ink a-b" data-q="0.5,0" data-b="0" data-until="1">Databases</span>
+      <span class="tag ink a-b" data-q="0.25,0.0" data-b="1">Public data</span>
+      <span class="tag ink a-b" data-q="0.75,0.0" data-b="1">Private data</span>
+    </div>
+    <div class="copy top">
+      <p class="eyebrow">02 / The translation layer</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">A context-aware translation layer.</h2>
+          <p class="body">Between the rich but messy world of human expression and the precise world of databases, LLMs can interpret and process unstructured data.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">In just a few short weeks, a Cambrian explosion.</h2>
+          <p class="body">New frameworks and libraries connect LLMs to data sources both public and private, combining disparate sources into coherent insights.</p>
+        </div>
+        <div data-b="2" data-until="3">
+          <h2 class="claim">A new wave of business innovation.</h2>
+          <p class="body">A new generation of companies is built around using these models to turn locked-away data into valuable applications.</p>
+        </div>
+        <div data-b="3">
+          <h2 class="claim">Chatbots are merely the initial foray.</h2>
+          <p class="body">As more companies recognise the potential of LLMs, we can expect a surge in novel applications that will shape the future of numerous industries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="titanic" aria-label="Titanic shifts">
+    <div class="layer">
+      <span class="tag ink a-t" data-wref="ship" data-b="1"><span class="lg">Today’s tech giants</span><span class="sh">Tech giants</span></span>
+      <span class="tag cu a-r tick" data-wref="berg" data-b="1">LLMs</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">03 / Titanic shifts</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">It was an iceberg that sank the “unsinkable” Titanic.</h2>
+          <p class="body">Even the most seemingly invulnerable entities can succumb to unforeseen forces.</p>
+        </div>
+        <div data-b="1" data-until="2">
+          <h2 class="claim">LLMs may prove to be the iceberg for today’s tech giants.</h2>
+          <p class="body">Their true potential is still largely hidden beneath the surface.</p>
+        </div>
+        <div data-b="2">
+          <h2 class="claim">A new era of digital disruption.</h2>
+          <p class="body">Redefining the competitive landscape, and challenging the supremacy of even the most established players.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide scrim" data-scene="compass" aria-label="The compass">
+    <div class="copy">
+      <p class="eyebrow">04 / The compass</p>
+      <div class="stack">
+        <div data-b="0" data-until="1">
+          <h2 class="claim">Adaptability and foresight will be the compass.</h2>
+          <p class="body">Without them, organisations may find themselves adrift amidst the unforgiving currents of change.</p>
+        </div>
+        <div data-b="1">
+          <h2 class="claim">Adaptability and foresight will be the compass.</h2>
+          <p class="lead">Those who harness the vast possibilities of LLMs stand to reap unparalleled rewards.</p>
+          <a class="read" href="../">Read the essay →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/visual-essays/engine.js?v=c056beef2a"></script>
+<script src="scenes.js?v=c40d71716a"></script>
+<script>
+VisualEssay.start({
+  back: '../',
+  scenes: [
+    { id: 'cover', type: 'motif', name: 'Cover', beats: 2 },
+    { id: 'berg', type: 'berg-ice', name: 'The tip of the iceberg', beats: 5 },
+    { id: 'layer', type: 'berg-layer', name: 'The translation layer', beats: 4 },
+    { id: 'titanic', type: 'berg-liner', name: 'Titanic shifts', beats: 3 },
+    { id: 'compass', type: 'berg-compass', name: 'The compass', beats: 2 },
+  ],
+});
+</script>
+</body>
+</html>
