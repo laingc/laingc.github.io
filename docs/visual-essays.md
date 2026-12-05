@@ -14,6 +14,8 @@ A visual essay presents one essay as a short sequence of full-screen scenes. Eve
 
 The reference page is `static/blog/the-bitter-lesson-comes-for-the-factory/visual-essay/index.html`. Copy its `<head>` and structure. Hugo copies `static/` unchanged, so these files are the source and there is no build step.
 
+Pages load `engine.css`, `engine.js` and `scenes.js` with a `?v=` stamp, a hash of each file. Browsers keep scripts for hours but pages for only minutes, so without the stamp a new page can run with an older cached engine and stall on its loader. After changing any of these files, run `node scripts/visual-essays.mjs` to update the stamps. `make check` fails while a stamp is out of date.
+
 Link each visual essay from its post with one callout after `<!--more-->`:
 
 ```markdown
@@ -27,14 +29,14 @@ Leave the link without a full stop. The theme's link hook adds a space before pu
 ## A page
 
 ```html
-<link rel="stylesheet" href="/visual-essays/engine.css">
+<link rel="stylesheet" href="/visual-essays/engine.css?v=…">
 …
 <div id="ui">
   <section class="slide" data-scene="cover"> … </section>
   …
 </div>
-<script src="/visual-essays/engine.js"></script>
-<script src="scenes.js"></script>
+<script src="/visual-essays/engine.js?v=…"></script>
+<script src="scenes.js?v=…"></script>
 <script>
 VisualEssay.start({
   back: '../',

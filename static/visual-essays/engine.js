@@ -925,16 +925,21 @@ function start(config) {
 <p class="sr" id="live" aria-live="polite"></p>
 <div id="loader"><div class="ld"><p>Opening the essay</p><div class="bar"><i id="ldBar"></i></div></div></div>`);
 
-  const SCENES = config.scenes.map(s => {
-    const make = TYPES[s.type];
-    if (!make) throw new Error(`Visual essay: unknown scene type "${s.type}" in scene "${s.id}"`);
-    const def = make(s);
-    return Object.assign({ beats: 1, name: s.id }, def, { id: s.id, type: s.type, name: s.name || s.id, beats: s.beats || def.beats || 1, s });
-  });
+  /* if the essay can't open, say so in the loader instead of leaving it up */
+  const failOpen = () => { const ld = $('#loader .ld'); if (ld) ld.innerHTML = `<p>The essay couldn't open. Reload the page to try again.</p><a href="${back}">← Back to the essay</a>`; };
+  let SCENES, slides;
+  try {
+    SCENES = config.scenes.map(s => {
+      const make = TYPES[s.type];
+      if (!make) throw new Error(`Visual essay: unknown scene type "${s.type}" in scene "${s.id}"`);
+      const def = make(s);
+      return Object.assign({ beats: 1, name: s.id }, def, { id: s.id, type: s.type, name: s.name || s.id, beats: s.beats || def.beats || 1, s });
+    });
+    slides = SCENES.map(S => { const el = ui.querySelector(`[data-scene="${S.id}"]`); if (!el) throw new Error(`Visual essay: no slide for scene "${S.id}"`); el.dataset.type = S.type; return el; });
+  } catch (e) { failOpen(); throw e; }
   const canvas = $('#stage'), hint = $('#hint');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const slides = SCENES.map(S => { const el = ui.querySelector(`[data-scene="${S.id}"]`); if (!el) throw new Error(`Visual essay: no slide for scene "${S.id}"`); el.dataset.type = S.type; return el; });
   const prog = $('#prog');
   SCENES.forEach(() => { const i = document.createElement('i'); i.appendChild(document.createElement('b')); prog.appendChild(i); });
 
@@ -1174,7 +1179,10 @@ function start(config) {
     const par = gl.getExtension('KHR_parallel_shader_compile');
     post = program(POST, 'post'); SCENES.forEach(S => { S.prog = program(S.src, S.id); });
     const all = [post, ...SCENES.map(S => S.prog)], bar = $('#ldBar');
-    if (par) await new Promise(res => { const poll = () => { const done = all.filter(P => gl.getProgramParameter(P.p, par.COMPLETION_STATUS_KHR)).length; bar.style.width = (done / all.length * 80) + '%'; done === all.length ? res() : setTimeout(poll, 50); }; poll(); });
+    /* poll until the shaders compile; stop if the context is lost, and after 20 s let finish() wait instead */
+    const t0 = performance.now();
+    if (par) await new Promise(res => { const poll = () => { if (gl.isContextLost() || performance.now() - t0 > 20000) return res(); const done = all.filter(P => gl.getProgramParameter(P.p, par.COMPLETION_STATUS_KHR)).length; bar.style.width = (done / all.length * 80) + '%'; done === all.length ? res() : setTimeout(poll, 50); }; poll(); });
+    if (gl.isContextLost()) { failGL(); return; }
     let ok = finish(post, ['tA', 'tB', 'uRes', 'uP', 'uTime', 'uMode', 'uGrain', 'uVig']);
     SCENES.forEach(S => { ok = finish(S.prog, UNI) && ok; });
     if (!ok) { failGL(); return; }
@@ -1219,7 +1227,7 @@ function start(config) {
     audio: () => Sound.level(),
     lum() { if (!gl || !post) return null; render(); const w = 48, h = 27, px = new Uint8Array(w * h * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels((canvas.width - w) >> 1, (canvas.height - h) >> 1, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2]; return s / (w * h * 3); },
   };
-  boot();
+  boot().catch(e => { console.error('Visual essay:', e); try { failGL(); } catch (e2) { failOpen(); } });
 }
 
 /* an essay's own scene types: VisualEssay.define(name, (scene, lib) => def) before start().

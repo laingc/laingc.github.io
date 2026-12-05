@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
 import { filesUnder, loadContent } from './content.mjs';
+import { stamps } from './visual-essays.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'public');
@@ -34,7 +35,8 @@ for (const filename of files) {
     errors.push(`Forbidden publication: ${relative}`);
   }
   if (filename.endsWith('.html')) {
-    const { document } = parseHTML(await readFile(filename, 'utf8'));
+    const html = await readFile(filename, 'utf8');
+    const { document } = parseHTML(html);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical?.getAttribute('href')?.startsWith(`${origin}/`)) errors.push(`${relative}: missing HTTPS canonical URL`);
     for (const element of document.querySelectorAll('[href], [src]')) {
@@ -43,6 +45,10 @@ for (const filename of files) {
     }
     for (const image of document.querySelectorAll('img')) {
       if (!image.hasAttribute('alt')) errors.push(`${relative}: image has no alt attribute`);
+    }
+    // A visual essay's engine and scenes URLs carry a hash of the file, so a cached older engine is never used.
+    for (const stamp of await stamps(html, filename, output)) {
+      if (stamp.want && stamp.have !== stamp.want) errors.push(`${relative}: ${stamp.ref} needs ?v=${stamp.want} (run node scripts/visual-essays.mjs)`);
     }
   } else if (filename.endsWith('.css')) {
     const css = await readFile(filename, 'utf8');
