@@ -113,10 +113,12 @@ body{background:var(--canvas);color:var(--ink);font-family:var(--sans);overflow:
 a.read{pointer-events:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:500 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;background:var(--copper);color:#fff;transition:background .25s}
 a.read:hover{background:#AC4518}
 a.read:active{background:#913914}
-a.read:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+a.read:focus-visible,.brand:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 #hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 #hud>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--muted);text-decoration:none;text-underline-offset:4px;transition:color .25s}
+.brand:hover span{color:var(--ink);text-decoration:underline}
+.back-s{display:none}
 .brand svg{width:26px;height:26px;flex:none}
 .brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:12px;flex:none}
@@ -138,11 +140,12 @@ a.read:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-o
 .ld p{margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bar{height:2px;background:var(--line)}
 .bar i{display:block;height:100%;width:0;background:var(--copper);transition:width .3s}
+#stats{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(16px, env(safe-area-inset-right, 0px));z-index:6;margin:0;font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);background:rgba(var(--scrim),.8);padding:4px 8px}
 #nogl{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px, env(safe-area-inset-right, 0px));max-width:22rem;font:400 13px/1.5 var(--sans);color:var(--muted);text-align:right}
 body.nogl #nogl{display:block}
 #ui.instant *, #ui.instant{transition:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:820px){.brand span,#bFull{display:none}.prog i{width:12px}}
+@media (max-width:820px){.back-l,#bFull{display:none}.back-s{display:inline}.prog i{width:12px}}
 @media (max-width:480px){.prog{display:none}}
 @media (max-aspect-ratio:1/1){
   .copy,.copy.top,.copy.wide{left:max(16px, env(safe-area-inset-left, 0px));right:max(16px, env(safe-area-inset-right, 0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
@@ -158,7 +161,7 @@ body.nogl #nogl{display:block}
   .cond.c3{margin-top:50px;transform:translate(-100%,8px)!important}
 }
 @media (prefers-reduced-motion:reduce){
-  [data-b],.copy [data-b],.slide,.slide.on{transition:opacity .2s ease!important;transform:none!important}
+  [data-b],.copy [data-b],.slide,.slide.on{transition:opacity .5s ease!important;transform:none!important}
 }
 </style>
 </head>
@@ -344,10 +347,10 @@ body.nogl #nogl{display:block}
 </div>
 
 <div id="hud">
-  <div class="brand">
+  <a class="brand" id="back" href="../">
     <svg viewBox="-16 -16 132 132" aria-hidden="true"><g fill="none" stroke="#C4521E"><path d="M10,0V100M20,0V100M30,0V100M40,0V100M60,0V100M70,0V100M80,0V100M90,0V100M0,10H100M0,20H100M0,30H100M0,40H100M0,60H100M0,70H100M0,80H100M0,90H100" stroke-width="0.6" stroke-opacity="0.26"/><path d="M50,0V100M0,50H100M100,0V100M0,0H100" stroke-width="0.9" stroke-opacity="0.42"/></g><path d="M0,0 V100 H100" fill="none" stroke="#F3EDE4" stroke-width="3.2"/><path d="M0,100 C18.75,13.83 52.68,3.19 100,0" fill="none" stroke="#F3EDE4" stroke-width="3.2"/><rect x="26.90" y="17.84" width="13" height="13" fill="#C4521E"/><path d="M63.77 90.52Q53.03 90.52 53.03 75Q53.03 59.48 63.77 59.48Q65.62 59.48 67.03 60Q68.46 60.52 69.53 61.38Q70.6 62.24 71.36 63.39Q72.11 64.56 72.63 65.85L70.44 66.83Q70.01 65.760 69.42 64.81Q68.84 63.87 68.05 63.18Q67.25 62.49 66.2 62.1Q65.15 61.72 63.77 61.72Q59.73 61.72 57.76 64.66Q55.77 67.61 55.77 72.98V77.02Q55.77 82.39 57.76 85.33Q59.73 88.28 63.77 88.28Q65.15 88.28 66.2 87.9Q67.25 87.51 68.05 86.82Q68.84 86.13 69.42 85.21Q70.01 84.28 70.44 83.17L72.63 84.15Q72.11 85.44 71.36 86.61Q70.6 87.76 69.53 88.62Q68.46 89.48 67.03 90Q65.62 90.52 63.77 90.52Z" fill="#F3EDE4"/><path d="M78.72 90V60H81.3V87.76H96V90Z" fill="#F3EDE4"/></svg>
-    <span>The Bitter Lesson comes for the factory</span>
-  </div>
+    <span class="back-l">← Back to the essay</span><span class="back-s">← Essay</span>
+  </a>
   <div class="nav">
     <span id="folio">01 / 08</span>
     <div class="prog" id="prog" aria-hidden="true"></div>
@@ -1085,7 +1088,10 @@ let cur = 0, beat = 0, bFrom = 0, bTo = 0, bT0 = -10, clock = 0, sceneT = 0;
 let trans = null; // { from, fromT, fromBeat, start }
 let mouse = [0, 0], mouseT = [0, 0];
 let testMode = false;
-const TRANS_DUR = reduced ? .45 : 1.7, BEAT_DUR = reduced ? .01 : 1.5;
+const TRANS_DUR = reduced ? .9 : 1.7, BEAT_DUR = reduced ? .9 : 1.5;
+const coarse = matchMedia('(pointer: coarse)').matches;
+/* Reduced motion keeps the dissolves but drops camera drift and pointer parallax. */
+const camOf = (S, t, b) => S.cam(reduced ? 6 : t, b, reduced ? [0, 0] : mouse);
 const beatVal = () => bFrom + (bTo - bFrom) * ease(sat((clock - bT0) / BEAT_DUR));
 
 function camBasis(ro, ta) { const f = norm(sub(ta, ro)); const r = norm(cross([0, 1, 0], f)); return { f, r, u: cross(f, r) }; }
@@ -1511,7 +1517,7 @@ const Sound = (() => {
 /* ───────────────────────── WebGL ───────────────────────── */
 const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
 const QUALITY = [1.25, 1.0, .85, .72, .6, .5, .42];
-let qLevel = (devicePixelRatio || 1) >= 2 ? 2 : 1, qCeil = 0;
+let qLevel = coarse ? 3 : (devicePixelRatio || 1) >= 2 ? 2 : 1, qCeil = 0;
 let post = null, targets = [], vao = null;
 const UNI = ['uRes', 'uTime', 'uBeat', 'uRect', 'uRo', 'uTa', 'uFocal'];
 
@@ -1546,7 +1552,7 @@ function ensure(T, w, h) {
   T.w = w; T.h = h;
 }
 const postDpr = () => Math.min(devicePixelRatio || 1, 2);
-function sizeFor(S) { return S.kind === '2d' ? [W * postDpr(), H * postDpr()] : [W * QUALITY[qLevel], H * QUALITY[qLevel]]; }
+function sizeFor(S) { const d = Math.min(postDpr(), coarse ? 1.5 : 2); return S.kind === '2d' ? [W * d, H * d] : [W * QUALITY[qLevel], H * QUALITY[qLevel]]; }
 function resize() {
   W = innerWidth; H = innerHeight;
   if (gl) { canvas.width = Math.round(W * postDpr()); canvas.height = Math.round(H * postDpr()); }
@@ -1561,7 +1567,7 @@ function drawScene(i, T, t, b) {
   gl.useProgram(P.p);
   gl.uniform2f(P.u.uRes, T.w, T.h); gl.uniform1f(P.u.uTime, t); gl.uniform1f(P.u.uBeat, b);
   if (S.kind === '2d') { const r = rectFor(S.id, W, H); gl.uniform4f(P.u.uRect, r.x0 / W, 1 - r.y1 / H, r.x1 / W, 1 - r.y0 / H); }
-  else { const c = S.cam(t, b, mouse); gl.uniform3fv(P.u.uRo, c.ro); gl.uniform3fv(P.u.uTa, c.ta); gl.uniform1f(P.u.uFocal, c.f); }
+  else { const c = camOf(S, t, b); gl.uniform3fv(P.u.uRo, c.ro); gl.uniform3fv(P.u.uTa, c.ta); gl.uniform1f(P.u.uFocal, c.f); }
   gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function drawPost(p, grain, vig) {
@@ -1583,7 +1589,7 @@ function render() {
     if (p >= 1) trans = null;
   }
   if (trans) {
-    drawScene(trans.from, targets[0], frozen(trans.fromT), trans.fromBeat);
+    if (!trans.parked) { drawScene(trans.from, targets[0], frozen(trans.fromT), trans.fromBeat); trans.parked = true; }
     drawScene(cur, targets[1], frozen(sceneT), b);
     const F0 = SCENES[trans.from];
     drawPost(p, lerp(F0.grain, S.grain, p), lerp(F0.vig, S.vig, p));
@@ -1591,25 +1597,28 @@ function render() {
     drawScene(cur, targets[0], frozen(sceneT), b);
     drawPost(0, S.grain, S.vig);
   }
-  if (S.kind === '3d') placeWorldLabels(cur, S.cam(frozen(sceneT), b, mouse));
+  if (S.kind === '3d') placeWorldLabels(cur, camOf(S, frozen(sceneT), b));
 }
 
 /* adaptive resolution: only judged on 3D scenes, outside transitions */
 let ema = 1 / 60, judgeT = 0, goodT = 0;
 function adapt(dt) {
-  if (testMode || trans || SCENES[cur].kind !== '3d') return;
-  ema = lerp(ema, dt, .06); judgeT += dt;
-  if (judgeT < 1.2) return;
-  if (ema > 1 / 40 && qLevel < QUALITY.length - 1) { qLevel++; qCeil = Math.max(qCeil, qLevel - 1); judgeT = 0; goodT = 0; return; }
+  if (testMode || SCENES[cur].kind !== '3d') return;
+  ema = lerp(ema, dt, .15); judgeT += dt;
+  if (judgeT < .6) return;
+  if (ema > 1 / 40 && qLevel < QUALITY.length - 1) { qLevel = Math.min(QUALITY.length - 1, qLevel + (ema > 1 / 22 ? 2 : 1)); qCeil = Math.max(qCeil, qLevel - 1); judgeT = 0; goodT = 0; return; }
   if (ema < 1 / 57) { goodT += dt; if (goodT > 4 && qLevel > qCeil && qLevel > 0) { qLevel--; goodT = 0; judgeT = 0; } } else goodT = 0;
 }
 
+const statsEl = /[?&]stats\b/.test(location.search) ? document.body.appendChild(Object.assign(document.createElement('p'), { id: 'stats' })) : null;
+let statsT = 0;
 let last = performance.now();
 function frame(now) {
+  if (statsEl && now - statsT > 500) { statsT = now; statsEl.textContent = `${Math.round(1 / Math.max(ema, 1e-3))} fps · render scale ${QUALITY[qLevel]} · ${reduced ? 'reduced motion' : 'full motion'} · ${coarse ? 'touch' : 'pointer'}`; }
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!testMode) {
     clock += dt; sceneT += dt; if (trans) trans.fromT += dt;
-    mouse = [lerp(mouse[0], mouseT[0], 1 - Math.exp(-dt * 2.2)), lerp(mouse[1], mouseT[1], 1 - Math.exp(-dt * 2.2))];
+    if (!reduced) mouse = [lerp(mouse[0], mouseT[0], 1 - Math.exp(-dt * 2.2)), lerp(mouse[1], mouseT[1], 1 - Math.exp(-dt * 2.2))];
     adapt(dt);
     Sound.update(frozen(sceneT), beatVal(), beat);
   }
@@ -1692,6 +1701,14 @@ window.__deck = {
   },
   quality: () => ({ level: qLevel, scale: QUALITY[qLevel] }),
   audio: () => Sound.level(),
+  lum() {
+    if (!gl || !post) return null;
+    render();
+    const w = 48, h = 27, px = new Uint8Array(w * h * 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels((canvas.width - w) >> 1, (canvas.height - h) >> 1, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2];
+    return s / (w * h * 3);
+  },
 };
 
 bootGL();
