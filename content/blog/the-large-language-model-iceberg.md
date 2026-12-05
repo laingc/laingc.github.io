@@ -19,6 +19,10 @@ As the capabilities of Artificial Intelligence (AI) continue to evolve, the term
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/the-large-language-model-iceberg/visual-essay/)
+{{< /callout >}}
+
 ### Chatbots are just the tip of the iceberg
 
 Chatbots, like ChatGPT, are incredibly useful tools that have revolutionised our digital interactions. Their ability to understand and process natural language allows them to seamlessly engage in conversations with humans, providing an unprecedented level of customer service and user experience. But as impressive as chatbots may be, they represent only a fraction of what LLMs are truly capable of achieving.

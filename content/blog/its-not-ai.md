@@ -21,6 +21,10 @@ I will attempt something different: removing the mystery by embracing the myster
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/its-not-ai/visual-essay/)
+{{< /callout >}}
+
 ## A Mystery Wrapped In An Enigma
 
 The "[AI Effect](https://en.wikipedia.org/wiki/AI_effect)" is the idea that as soon as we can do something, it's no longer AI. [As Rodney Brooks puts it](https://www.wired.com/2002/03/everywhere/),

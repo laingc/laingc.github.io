@@ -21,6 +21,10 @@ In this post, we'll talk about the memo, and how it created the systems and ince
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/the-memo/visual-essay/)
+{{< /callout >}}
+
 ### The Memo
 
 The memo itself is reported[^0] to have read,

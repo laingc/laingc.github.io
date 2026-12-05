@@ -20,7 +20,7 @@ What has changed is not the lesson but the speed at which it is taught. Frontier
 <!--more-->
 
 {{< callout >}}
-[Watch this as a visual essay](/blog/the-bitter-lesson-comes-for-the-factory/presentation/)
+[Watch this as a visual essay](/blog/the-bitter-lesson-comes-for-the-factory/visual-essay/)
 {{< /callout >}}
 
 ## The Lesson

@@ -19,6 +19,10 @@ While many AI systems can be very complex, Large Language Models (LLMs) seem to 
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/decomposition-of-llms/visual-essay/)
+{{< /callout >}}
+
 ### The Discrete Capabilities of Large Language Models
 
 We can think of LLMs as being composed of several functions that work together to produce the final output. These functions include, but are not limited to, input interpretation, embedding and embedding search, synthesis, and generation. 

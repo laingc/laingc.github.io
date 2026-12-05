@@ -19,6 +19,10 @@ Recently, Deep Learning has revolutionised a multitude of technical fields, most
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/business-implications-of-combinatorial-optimisation/visual-essay/)
+{{< /callout >}}
+
 ### Combinatorial Optimisation
 
 Combinatorial Optimisation (CO) sounds very dry and technical when defined; It is the process of finding an optimal object from a set of objects. The Travelling Salesman Problem, a classic and well-studied problem in Computer Science, falls into this category, as do problems as diverse as vehicle routing and workforce scheduling. 

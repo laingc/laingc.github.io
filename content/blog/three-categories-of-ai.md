@@ -20,6 +20,10 @@ The term "AI" has at least three entirely different meanings in the modern busin
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/three-categories-of-ai/visual-essay/)
+{{< /callout >}}
+
 ## Three Types of AI
 
 I contend that there are three distinguishable things that people mean when they use the term "AI":

@@ -18,6 +18,10 @@ Years ago, I read a blog post called [Always Bet on Text](https://graydon2.dream
 
 <!--more-->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/high-code/visual-essay/)
+{{< /callout >}}
+
 ## Why Simple Text Completion Matters
 
 When ChatGPT first appeared, it struggled with basic maths. This limitation revealed a key insight into how Large Language Models (LLMs) work. Rather than asking ChatGPT to solve logic problems directly, I found that asking it to write code to solve those problems - and then running that code - was remarkably effective. Sure enough, some time later, ChatGPT and other AI models began using this exact approach for logic problems.

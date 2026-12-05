@@ -21,6 +21,10 @@ I have a modest proposal to distill this fundamental truth into a set of conditi
 
 <!-- more -->
 
+{{< callout >}}
+[Watch this as a visual essay](/blog/the-bitter-lesson-conditions/visual-essay/)
+{{< /callout >}}
+
 ### Lineage
 
 I do not claim this insight about the fundamental mechanism of progress in AI as original; I have been heavily influenced by Richard Sutton's powerful essay [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html).
